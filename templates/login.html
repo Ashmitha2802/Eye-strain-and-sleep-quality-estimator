@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Sleep Monitor</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #4a4a4a;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🔥 Autofill Killer -->
+<input type="text" style="display:none">
+<input type="password" style="display:none">
+
+<div class="box">
+    <h2>🌙 Sleep Quality Monitor</h2>
+
+    <!-- 🔔 JS ALERT FROM FLASH -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <script>
+            alert("{{ messages[0][1] }}");
+        </script>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/" autocomplete="off">
+        <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            required
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+            autocomplete="new-password"
+        >
+
+        <button type="submit">Login</button>
+    </form>
+
+    <a href="/signup">Create new account</a>
+</div>
+
+<script>
+    // Clear fields on page load
+    window.onload = function () {
+        document.querySelectorAll("input").forEach(input => input.value = "");
+    };
+</script>
+
+</body>
+</html>

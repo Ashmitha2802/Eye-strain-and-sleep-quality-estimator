@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sleep & Eye Health Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 35px;
+            border-radius: 18px;
+            width: 420px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #4f46e5;
+        }
+
+        p {
+            font-size: 15px;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        p b {
+            color: #111827;
+        }
+
+        h3 {
+            margin-top: 25px;
+            color: #16a34a;
+        }
+
+        .tip {
+            margin-top: 12px;
+            padding: 14px;
+            background: #eef2ff;
+            border-left: 5px solid #4f46e5;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: white;
+            padding: 10px 26px;
+            border-radius: 8px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        a:hover {
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🧠 Sleep & Eye Health Report</h2>
+
+    <p><b>Blink Rate:</b> {{ result.blink_rate }} / min</p>
+    <p><b>Yawning Frequency:</b> {{ result.yawn_level }}</p>
+    <p><b>Eye Close Time:</b> {{ result.eye_close_time }} sec</p>
+
+    <h3>Sleep Quality: {{ result.sleep_quality }}</h3>
+
+    <div class="tip">
+        {{ tip }}
+    </div>
+
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>

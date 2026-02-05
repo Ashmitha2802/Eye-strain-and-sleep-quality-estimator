@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Monitoring</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+
+            /* ✅ BALANCED WIDTH */
+            width: 70%;
+            max-width: 780px;
+
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* 🎥 PERFECT VIDEO SIZE */
+        img {
+            width: 85%;            /* 👈 NOT FULL */
+            max-width: 640px;      /* ORIGINAL CAMERA SIZE */
+            height: auto;
+            border: 5px solid #667eea;
+            border-radius: 12px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: white;
+            padding: 10px 26px;
+            border-radius: 8px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎥 Live Sleep Monitoring</h2>
+    <p>Instant sleep quality will be shown directly on the video feed</p>
+
+    <img src="{{ url_for('video_feed') }}">
+
+    <br>
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>
