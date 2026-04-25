@@ -2,8 +2,6 @@
 <html>
 <head>
     <title>Weekly Sleep Report</title>
-
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
@@ -13,7 +11,6 @@
             min-height: 100vh;
             background: linear-gradient(135deg, #667eea, #764ba2);
             padding: 40px;
-            color: #333;
         }
 
         h2 {
@@ -29,7 +26,7 @@
             flex-wrap: wrap;
         }
 
-        .left, .right, .empty {
+        .card {
             background: white;
             padding: 25px;
             border-radius: 16px;
@@ -46,53 +43,30 @@
             min-width: 300px;
         }
 
-        .empty {
-            max-width: 500px;
-            margin: auto;
-            text-align: center;
-        }
-
-        h3 {
-            margin-top: 0;
-            margin-bottom: 15px;
-            color: #4f46e5;
-        }
-
         .metric {
             margin: 12px 0;
-            font-size: 15px;
         }
 
-        .metric b {
-            color: #111827;
-        }
+        .risk-low { color: green; font-weight: bold; }
+        .risk-moderate { color: orange; font-weight: bold; }
+        .risk-high { color: red; font-weight: bold; }
 
         .suggestion {
-            margin-top: 20px;
-            padding: 14px;
+            margin-top: 15px;
+            padding: 12px;
             background: #eef2ff;
             border-left: 5px solid #4f46e5;
             border-radius: 8px;
-            font-size: 14px;
         }
 
         a {
             display: inline-block;
-            margin-top: 25px;
+            margin-top: 15px;
             text-decoration: none;
             color: white;
-            padding: 10px 22px;
+            padding: 10px 20px;
             border-radius: 8px;
-            font-weight: bold;
             background: linear-gradient(135deg, #667eea, #764ba2);
-        }
-
-        a:hover {
-            opacity: 0.9;
-        }
-
-        canvas {
-            max-height: 320px;
         }
     </style>
 </head>
@@ -102,49 +76,68 @@
 
 {% if no_data %}
 
-<!-- ================= NO DATA STATE ================= -->
-<div class="empty">
+<div class="card">
     <h3>No Data Available</h3>
-    <p>
-        You haven't used the sleep monitoring feature yet.<br><br>
-        Start live or background monitoring to generate your sleep report.
-    </p>
-    <a href="/dashboard">⬅ Back to Dashboard</a>
+    <p>Use monitoring to generate reports.</p>
+    <a href="/dashboard">Back to Dashboard</a>
 </div>
 
 {% else %}
 
-<!-- ================= REPORT CONTENT ================= -->
 <div class="container">
 
-    <!-- LEFT: GRAPH -->
-    <div class="left">
-        <h3>Blink Rate Trend (Last 7 Days)</h3>
+    <!-- LEFT GRAPH -->
+    <div class="card left">
+        <h3>Blink Rate Trend</h3>
         <canvas id="blinkChart"></canvas>
     </div>
 
-    <!-- RIGHT: SUMMARY -->
-    <div class="right">
+    <!-- RIGHT SUMMARY -->
+    <div class="card right">
         <h3>Summary</h3>
 
-        <div class="metric"><b>Total Days:</b> {{ records | length }}</div>
-        <div class="metric"><b>Average Blink Rate:</b> <span id="avgBlink"></span> / min</div>
-        <div class="metric"><b>Average Eye Close Time:</b> <span id="avgEye"></span> sec</div>
-        <div class="metric"><b>Overall Sleep Quality:</b> <span id="overallQuality"></span></div>
+        <div class="metric">
+            <b>Total Days:</b> {{ records | length }}
+        </div>
 
-        <div class="suggestion" id="healthTip"></div>
+        <div class="metric">
+            <b>Average Blink Rate:</b>
+            <span id="avgBlink"></span> / min
+        </div>
 
-        <a href="/dashboard">⬅ Back to Dashboard</a>
+        <div class="metric">
+            <b>Average Eye Close Time:</b>
+            <span id="avgEye"></span> sec
+        </div>
+
+        <div class="metric">
+            <b>Risk Level:</b>
+            <span class="
+                {% if risk_level == 'Low' %}risk-low
+                {% elif risk_level == 'Moderate' %}risk-moderate
+                {% else %}risk-high
+                {% endif %}
+            ">
+                {{ risk_level }}
+            </span>
+        </div>
+
+        {% if recommendation %}
+        <div class="suggestion">
+            {{ recommendation }}
+        </div>
+        {% endif %}
+
+        <a href="/download-report">⬇ Download PDF</a><br>
+        <a href="/dashboard">⬅ Back</a>
     </div>
 
 </div>
 
-<!-- BACKEND DATA -->
 <script type="application/json" id="report-data">
     {{ records | tojson }}
 </script>
 
-<!-- JS LOGIC -->
 <script>
     const data = JSON.parse(
         document.getElementById("report-data").textContent
@@ -153,34 +146,12 @@
     const labels = data.map(r => r.date);
     const blinkRates = data.map(r => r.blink_rate);
     const eyeClose = data.map(r => r.eye_close_time);
-    const qualities = data.map(r => r.sleep_quality);
 
     const avgBlink = (blinkRates.reduce((a,b)=>a+b,0) / blinkRates.length).toFixed(2);
     const avgEye = (eyeClose.reduce((a,b)=>a+b,0) / eyeClose.length).toFixed(2);
 
     document.getElementById("avgBlink").innerText = avgBlink;
     document.getElementById("avgEye").innerText = avgEye;
-
-    const qualityCount = {Good:0, Moderate:0, Poor:0};
-    qualities.forEach(q => qualityCount[q]++);
-
-    let overall = "Good";
-    if (qualityCount.Poor > qualityCount.Moderate && qualityCount.Poor > 0) {
-        overall = "Poor";
-    } else if (qualityCount.Moderate > 0) {
-        overall = "Moderate";
-    }
-
-    document.getElementById("overallQuality").innerText = overall;
-
-    const tipBox = document.getElementById("healthTip");
-    if (overall === "Good") {
-        tipBox.innerText = "👍 Your eye health is good. Maintain proper screen breaks and sleep routine.";
-    } else if (overall === "Moderate") {
-        tipBox.innerText = "👀 Moderate eye strain detected. Follow the 20-20-20 rule and blink consciously.";
-    } else {
-        tipBox.innerText = "😴 High eye strain detected. Reduce screen time, ensure proper sleep, and consult a specialist if needed.";
-    }
 
     const ctx = document.getElementById("blinkChart").getContext("2d");
 

@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
     <title>Dashboard | Sleep Monitor</title>
 
     <style>
@@ -10,7 +9,6 @@
             background: linear-gradient(135deg, #667eea, #764ba2);
             min-height: 100vh;
             margin: 0;
-            padding: 0;
 
             display: flex;
             flex-direction: column;
@@ -19,34 +17,25 @@
             color: white;
         }
 
-        /* LOGOUT BUTTON */
         .logout {
             position: absolute;
             top: 20px;
             right: 30px;
             background: #ef4444;
-            color: white;
             padding: 10px 16px;
             border-radius: 8px;
             text-decoration: none;
+            color: white;
             font-weight: bold;
-            transition: opacity 0.3s;
-        }
-
-        .logout:hover {
-            opacity: 0.9;
         }
 
         h1 {
-            margin-bottom: 30px;
-            font-size: 36px;
+            margin-bottom: 40px;
         }
 
         .dashboard {
             display: flex;
-            gap: 25px;
-            flex-wrap: wrap;
-            justify-content: center;
+            gap: 30px;
         }
 
         .card {
@@ -56,13 +45,7 @@
             border-radius: 15px;
             width: 300px;
             text-align: center;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
         }
 
         .card h3 {
@@ -71,10 +54,19 @@
 
         .card p {
             font-size: 14px;
-            color: #555;
+            margin-bottom: 15px;
         }
 
-        /* BUTTON COLORS */
+        a.action {
+            display: block;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
         .live a {
             background: linear-gradient(135deg, #ff512f, #f09819);
         }
@@ -86,52 +78,41 @@
         .report a {
             background: linear-gradient(135deg, #11998e, #38ef7d);
         }
-
-        a.action {
-            display: block;
-            margin-top: 12px;
-            padding: 12px;
-            border-radius: 8px;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            transition: opacity 0.3s;
-        }
-
-        a.action:hover {
-            opacity: 0.9;
-        }
     </style>
 </head>
 <body>
 
-<!-- LOGOUT -->
 <a href="/logout" class="logout">Logout</a>
 
 <h1>Dashboard</h1>
 
 <div class="dashboard">
 
-    <!-- LIVE MODE (NO DATA SAVED) -->
+    <!-- Live Monitoring -->
     <div class="card live">
         <h3>🔴 Live Monitoring</h3>
-        <p>Real-time sleep & eye strain detection (no report generated)</p>
-        <a class="action" href="/monitor">Start Live Monitoring</a>
+        <p>Real-time detection (no data saved)</p>
+
+        <a class="action" href="/monitor/1">1 Minute</a>
+        <a class="action" href="/monitor/3">3 Minutes</a>
+        <a class="action" href="/monitor/5">5 Minutes</a>
     </div>
 
-    <!-- BACKGROUND MODE (DATA SAVED) -->
+    <!-- Background Monitoring -->
     <div class="card background">
         <h3>🟦 Background Monitoring</h3>
-        <p>Runs silently and generates reports</p>
-        <a class="action" href="/start_background/5">5 Minutes</a>
+        <p>Runs silently and saves report</p>
+
+        <a class="action" href="/start_background/1">1 Minutes</a>
         <a class="action" href="/start_background/10">10 Minutes</a>
         <a class="action" href="/start_background/20">20 Minutes</a>
     </div>
 
-    <!-- REPORT -->
+    <!-- Report -->
     <div class="card report">
         <h3>📊 Reports</h3>
-        <p>View background monitoring results</p>
+        <p>View your health analysis</p>
+
         <a class="action" href="/report">View Report</a>
     </div>
 
